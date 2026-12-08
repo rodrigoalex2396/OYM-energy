@@ -1,0 +1,19 @@
+{
+  "name": "Ω&Mega Solar",
+  "short_name": "Ω&Mega",
+  "description": "Gestión de operaciones y mantenimiento solar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07121c",
+  "theme_color": "#07121c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
