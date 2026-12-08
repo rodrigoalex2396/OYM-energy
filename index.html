@@ -1,76 +1,279 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07131d"><meta name="description" content="Gestión de operaciones, mantenimiento, inventario, activos y plantas solares.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="css/app.css">
-<title>Ω&Mega Solar · O&M</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131d">
+<meta name="description" content="Gestión de inventario y operación y mantenimiento fotovoltaico.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<title>Ω&M ENERGY</title>
 </head>
+
 <body>
 <div class="shell">
-<header class="topbar"><div class="brand"><div class="brandmark">Ω</div><div><b>Ω&Mega <em>Solar</em></b><small>OPERATIONS & MAINTENANCE</small></div></div><button class="iconbtn" id="settingsBtn" aria-label="Configuración">⚙</button></header>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brandmark">Ω</div>
+    <div>
+      <b>Ω&M <em>ENERGY</em></b>
+      <small>GESTIÓN O&M FOTOVOLTAICA</small>
+    </div>
+  </div>
+  <button class="iconbtn" id="settingsBtn" aria-label="Configuración">⚙</button>
+</header>
+
 <main id="main">
+
 <section class="view active" id="view-home">
-<div class="hero"><p class="eyebrow">CENTRO DE OPERACIONES</p><h1>Gestión O&M<br><span>bajo control.</span></h1><p>Inventario, activos y plantas en un solo lugar.</p></div>
-<div class="metrics">
-<div class="metric"><small>Productos</small><b id="mProducts">0</b></div><div class="metric"><small>Activos</small><b id="mAssets">0</b></div><div class="metric"><small>Plantas</small><b id="mPlants">0</b></div><div class="metric"><small>Movimientos</small><b id="mMoves">0</b></div>
-</div>
-<div class="sectionhead"><h2>Accesos rápidos</h2></div>
-<div class="quickgrid"><button data-go="inventory">▦<b>Inventario</b><small>Materiales y stock</small></button><button data-go="assets">⚒<b>Activos</b><small>Herramientas y equipos</small></button><button data-go="plants">⌖<b>Plantas</b><small>Ubicación y contactos</small></button><button data-go="movements">↔<b>Movimientos</b><small>Registrar operaciones</small></button></div>
-<div class="sectionhead"><h2>Actividad reciente</h2><button class="linkbtn" data-go="history">Ver historial</button></div><div id="homeRecent" class="stack empty">Todavía no hay actividad.</div>
-<div id="lowStockNotice" class="notice hidden"></div>
+  <div class="hero">
+    <p class="eyebrow">CENTRO DE OPERACIONES</p>
+    <h1>Operación<br><span>bajo control.</span></h1>
+    <p>Inventario, activos, plantas y trazabilidad en un solo lugar.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><small>Productos</small><b id="mProducts">0</b></div>
+    <div class="metric"><small>Activos</small><b id="mAssets">0</b></div>
+    <div class="metric"><small>Plantas</small><b id="mPlants">0</b></div>
+    <div class="metric"><small>Movimientos</small><b id="mMoves">0</b></div>
+  </div>
+
+  <div class="sectionhead"><h2>Accesos rápidos</h2></div>
+
+  <div class="quickgrid">
+    <button data-go="inventory">▦<b>Insumos</b><small>Materiales y stock</small></button>
+    <button data-go="assets">⚒<b>Activos</b><small>Herramientas y equipos</small></button>
+    <button data-go="plants">⌖<b>Plantas</b><small>Ubicación y contactos</small></button>
+    <button data-go="movements">↔<b>Movimientos</b><small>Registrar operaciones</small></button>
+  </div>
+
+  <div class="sectionhead">
+    <h2>Actividad reciente</h2>
+    <button class="linkbtn" data-go="history">Ver historial</button>
+  </div>
+
+  <div id="homeRecent" class="stack empty">Todavía no hay actividad.</div>
+  <div id="lowStockNotice" class="notice hidden"></div>
 </section>
+
 <section class="view" id="view-inventory">
-<div class="pagehead"><div><p class="eyebrow">MATERIALES Y CONSUMIBLES</p><h1>Inventario</h1><p>Stock controlado por unidad de medida.</p></div><button class="primary" id="newProduct">＋ Producto</button></div>
-<input class="search" id="productSearch" placeholder="Buscar producto o categoría">
-<div class="subline"><span id="productCount">0 productos</span><span>Stock disponible</span></div><div id="productList" class="stack empty">No hay productos registrados.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">MATERIALES E INSUMOS</p>
+      <h1>Insumos</h1>
+      <p>Stock controlado por unidad de medida.</p>
+    </div>
+    <button class="primary" id="newProduct">＋ Producto</button>
+  </div>
+  <input class="search" id="productSearch" placeholder="Buscar producto o categoría">
+  <div class="subline">
+    <span id="productCount">0 productos</span>
+    <span>Stock disponible</span>
+  </div>
+  <div id="productList" class="stack empty">No hay productos registrados.</div>
 </section>
+
 <section class="view" id="view-assets">
-<div class="pagehead"><div><p class="eyebrow">HERRAMIENTAS · EQUIPOS · ACCESORIOS</p><h1>Activos</h1><p>Control individual o por cantidad.</p></div><button class="primary" id="newAsset">＋ Activo</button></div>
-<div class="chips" id="assetFilters"><button class="sel" data-kind="all">Todos</button><button data-kind="Herramienta">Herramientas</button><button data-kind="Equipo">Equipos</button><button data-kind="Accesorio">Accesorios</button></div>
-<input class="search" id="assetSearch" placeholder="Buscar nombre, marca, modelo o serie"><div id="assetList" class="stack empty">No hay activos registrados.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">HERRAMIENTAS · EQUIPOS · ACCESORIOS</p>
+      <h1>Activos</h1>
+      <p>Control individual o por cantidad.</p>
+    </div>
+    <button class="primary" id="newAsset">＋ Activo</button>
+  </div>
+  <div class="chips" id="assetFilters">
+    <button class="sel" data-kind="all">Todos</button>
+    <button data-kind="Herramienta">Herramientas</button>
+    <button data-kind="Equipo">Equipos</button>
+    <button data-kind="Accesorio">Accesorios</button>
+  </div>
+  <input class="search" id="assetSearch" placeholder="Buscar nombre, marca, modelo o serie">
+  <div id="assetList" class="stack empty">No hay activos registrados.</div>
 </section>
+
 <section class="view" id="view-plants">
-<div class="pagehead"><div><p class="eyebrow">INSTALACIONES FOTOVOLTAICAS</p><h1>Plantas</h1><p>Accesos, contactos e historial de materiales.</p></div><button class="primary" id="newPlant">＋ Planta</button></div>
-<input class="search" id="plantSearch" placeholder="Buscar planta, comuna o contacto"><div id="plantList" class="stack empty">No hay plantas registradas.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">INSTALACIONES FOTOVOLTAICAS</p>
+      <h1>Plantas</h1>
+      <p>Accesos, contactos e historial de materiales.</p>
+    </div>
+    <button class="primary" id="newPlant">＋ Planta</button>
+  </div>
+  <input class="search" id="plantSearch" placeholder="Buscar planta, comuna o contacto">
+  <div id="plantList" class="stack empty">No hay plantas registradas.</div>
 </section>
+
 <section class="view" id="view-movements">
-<div class="pagehead"><div><p class="eyebrow">OPERACIÓN DE INVENTARIO</p><h1>Movimientos</h1><p>Registra entradas, salidas, instalaciones y más.</p></div><button class="primary" id="newMovement">＋ Registrar</button></div>
-<div class="chips" id="moveFilters"><button class="sel" data-kind="all">Todos</button><button data-kind="entrada">Entradas</button><button data-kind="salida">Salidas</button><button data-kind="instalacion">Instalaciones</button><button data-kind="traspaso">Traspasos</button><button data-kind="recuperacion">Recuperaciones</button><button data-kind="baja">Bajas</button></div>
-<div id="movementList" class="stack empty">No hay movimientos registrados.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">OPERACIÓN DE INVENTARIO</p>
+      <h1>Movimientos</h1>
+      <p>Entradas, salidas, instalaciones y recuperaciones.</p>
+    </div>
+    <button class="primary" id="newMovement">＋ Registrar</button>
+  </div>
+  <div class="chips" id="moveFilters">
+    <button class="sel" data-kind="all">Todos</button>
+    <button data-kind="entrada">Entradas</button>
+    <button data-kind="salida">Salidas</button>
+    <button data-kind="instalacion">Instalaciones</button>
+    <button data-kind="traspaso">Traspasos</button>
+    <button data-kind="recuperacion">Recuperaciones</button>
+    <button data-kind="baja">Bajas</button>
+  </div>
+  <div id="movementList" class="stack empty">No hay movimientos registrados.</div>
 </section>
+
 <section class="view" id="view-history">
-<div class="pagehead"><div><p class="eyebrow">TRAZABILIDAD</p><h1>Historial</h1><p>Consulta todo lo ocurrido en la operación.</p></div></div>
-<input class="search" id="historySearch" placeholder="Buscar producto, planta, tipo o responsable">
-<div class="filters"><select id="historyType"><option value="all">Todos los movimientos</option><option value="entrada">Entradas</option><option value="salida">Salidas</option><option value="instalacion">Instalaciones</option><option value="traspaso">Traspasos</option><option value="recuperacion">Recuperaciones</option><option value="baja">Bajas</option></select><input type="date" id="historyFrom" aria-label="Desde"><input type="date" id="historyTo" aria-label="Hasta"></div>
-<div id="historyList" class="stack empty">No hay registros.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">TRAZABILIDAD</p>
+      <h1>Historial</h1>
+      <p>Consulta todo lo ocurrido en la operación.</p>
+    </div>
+  </div>
+  <input class="search" id="historySearch" placeholder="Buscar producto, planta, tipo o responsable">
+  <div class="filters">
+    <select id="historyType">
+      <option value="all">Todos los movimientos</option>
+      <option value="entrada">Entradas</option>
+      <option value="salida">Salidas</option>
+      <option value="instalacion">Instalaciones</option>
+      <option value="traspaso">Traspasos</option>
+      <option value="recuperacion">Recuperaciones</option>
+      <option value="baja">Bajas</option>
+    </select>
+    <input type="date" id="historyFrom" aria-label="Desde">
+    <input type="date" id="historyTo" aria-label="Hasta">
+  </div>
+  <div id="historyList" class="stack empty">No hay registros.</div>
 </section>
+
 <section class="view" id="view-stats">
-<div class="pagehead"><div><p class="eyebrow">ANÁLISIS OPERACIONAL</p><h1>Estadísticas</h1><p>Indicadores y tendencias sin mezclar unidades.</p></div></div>
-<div class="filters"><select id="statsPeriod"><option value="30">Últimos 30 días</option><option value="7">Últimos 7 días</option><option value="365">Último año</option><option value="all">Todo el período</option></select><select id="statsPlant"><option value="all">Todas las plantas</option></select></div>
-<div class="statsgrid"><div class="statbox"><small>Entradas</small><b id="sEntries">0</b></div><div class="statbox"><small>Salidas</small><b id="sExits">0</b></div><div class="statbox"><small>Instalaciones</small><b id="sInstalls">0</b></div><div class="statbox"><small>Recuperaciones</small><b id="sReturns">0</b></div></div>
-<div class="panel"><h3>Movimientos por tipo</h3><div id="movementChart" class="bars"></div></div>
-<div class="panel"><h3>Consumo por producto</h3><p class="muted">Cada material conserva su unidad de medida.</p><div id="consumptionChart" class="ranklist"></div></div>
-<div class="panel"><h3>Actividad por planta</h3><div id="plantChart" class="ranklist"></div></div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">ANÁLISIS OPERACIONAL</p>
+      <h1>Estadísticas</h1>
+      <p>Indicadores y tendencias sin mezclar unidades.</p>
+    </div>
+  </div>
+  <div class="filters">
+    <select id="statsPeriod">
+      <option value="30">Últimos 30 días</option>
+      <option value="7">Últimos 7 días</option>
+      <option value="365">Último año</option>
+      <option value="all">Todo el período</option>
+    </select>
+    <select id="statsPlant">
+      <option value="all">Todas las plantas</option>
+    </select>
+  </div>
+  <div class="statsgrid">
+    <div class="statbox"><small>Entradas</small><b id="sEntries">0</b></div>
+    <div class="statbox"><small>Salidas</small><b id="sExits">0</b></div>
+    <div class="statbox"><small>Instalaciones</small><b id="sInstalls">0</b></div>
+    <div class="statbox"><small>Recuperaciones</small><b id="sReturns">0</b></div>
+  </div>
+  <div class="panel"><h3>Movimientos por tipo</h3><div id="movementChart" class="bars"></div></div>
+  <div class="panel"><h3>Consumo por producto</h3><p class="muted">Cada material conserva su unidad de medida.</p><div id="consumptionChart" class="ranklist"></div></div>
+  <div class="panel"><h3>Actividad por planta</h3><div id="plantChart" class="ranklist"></div></div>
 </section>
+
 <section class="view" id="view-export">
-<div class="pagehead"><div><p class="eyebrow">INFORMES Y RESPALDOS</p><h1>Exportar</h1><p>Genera archivos con filtros de información.</p></div></div>
-<div class="panel"><h3>¿Qué deseas exportar?</h3><div class="radio-list"><label><input type="radio" name="exportKind" value="movements" checked> Movimientos e historial</label><label><input type="radio" name="exportKind" value="inventory"> Inventario actual</label><label><input type="radio" name="exportKind" value="plants"> Plantas e instalaciones</label><label><input type="radio" name="exportKind" value="assets"> Activos</label><label><input type="radio" name="exportKind" value="stats"> Resumen estadístico</label><label><input type="radio" name="exportKind" value="backup"> Respaldo completo JSON</label></div></div>
-<div class="panel"><h3>Filtros de exportación</h3><label class="field">Desde<input type="date" id="exportFrom"></label><label class="field">Hasta<input type="date" id="exportTo"></label><label class="field">Planta<select id="exportPlant"><option value="all">Todas las plantas</option></select></label><label class="field">Formato<select id="exportFormat"><option value="csv">CSV (Excel compatible)</option><option value="json">JSON</option></select></label><button class="primary wide" id="exportBtn">↓ Generar archivo</button></div>
-<div class="notice">El respaldo JSON contiene los datos activos y la papelera. Guárdalo en un lugar seguro.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">INFORMES Y RESPALDOS</p>
+      <h1>Exportar</h1>
+      <p>Genera archivos con filtros de información.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>¿Qué deseas exportar?</h3>
+    <div class="radio-list">
+      <label><input type="radio" name="exportKind" value="movements" checked> Movimientos e historial</label>
+      <label><input type="radio" name="exportKind" value="inventory"> Inventario actual</label>
+      <label><input type="radio" name="exportKind" value="plants"> Plantas e instalaciones</label>
+      <label><input type="radio" name="exportKind" value="assets"> Activos</label>
+      <label><input type="radio" name="exportKind" value="stats"> Resumen estadístico</label>
+      <label><input type="radio" name="exportKind" value="backup"> Respaldo completo JSON</label>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Filtros de exportación</h3>
+    <label class="field">Desde<input type="date" id="exportFrom"></label>
+    <label class="field">Hasta<input type="date" id="exportTo"></label>
+    <label class="field">Planta<select id="exportPlant"><option value="all">Todas las plantas</option></select></label>
+    <label class="field">Formato<select id="exportFormat"><option value="csv">CSV</option><option value="json">JSON</option></select></label>
+    <button class="primary wide" id="exportBtn">↓ Generar archivo</button>
+  </div>
 </section>
+
 <section class="view" id="view-trash">
-<div class="pagehead"><div><p class="eyebrow">RECUPERACIÓN DE DATOS</p><h1>Papelera</h1><p>Los elementos eliminados se conservan hasta borrarlos definitivamente.</p></div><button class="dangerbtn" id="emptyTrash">Vaciar</button></div>
-<div id="trashList" class="stack empty">La papelera está vacía.</div>
+  <div class="pagehead">
+    <div>
+      <p class="eyebrow">RECUPERACIÓN DE DATOS</p>
+      <h1>Papelera</h1>
+      <p>Los elementos eliminados se conservan hasta borrarlos definitivamente.</p>
+    </div>
+    <button class="dangerbtn" id="emptyTrash">Vaciar</button>
+  </div>
+  <div id="trashList" class="stack empty">La papelera está vacía.</div>
 </section>
+
 </main>
+
 <nav class="bottomnav" aria-label="Navegación principal">
-<button class="nav active" data-view="home">⌂<small>Inicio</small></button><button class="nav" data-view="inventory">▦<small>Stock</small></button><button class="nav" data-view="assets">⚒<small>Activos</small></button><button class="nav" data-view="plants">⌖<small>Plantas</small></button><button class="nav" data-view="movements">↔<small>Movimientos</small></button><button class="nav" data-view="history">◷<small>Historial</small></button><button class="nav" data-view="stats">▥<small>Stats</small></button><button class="nav" data-view="export">⇩<small>Exportar</small></button><button class="nav" data-view="trash">♲<small>Papelera</small></button>
+  <button class="nav active" data-view="home">⌂<small>Inicio</small></button>
+  <button class="nav" data-view="inventory">▦<small>Stock</small></button>
+  <button class="nav" data-view="assets">⚒<small>Activos</small></button>
+  <button class="nav" data-view="plants">⌖<small>Plantas</small></button>
+  <button class="nav" data-view="movements">↔<small>Movimientos</small></button>
+  <button class="nav" data-view="history">◷<small>Historial</small></button>
+  <button class="nav" data-view="stats">▥<small>Stats</small></button>
+  <button class="nav" data-view="export">⇩<small>Exportar</small></button>
+  <button class="nav" data-view="trash">♲<small>Papelera</small></button>
 </nav>
 </div>
-<dialog id="editDialog" class="dialog"><form id="editForm"><div class="dialoghead"><div><p class="eyebrow" id="formEyebrow">REGISTRO</p><h2 id="formTitle">Nuevo registro</h2></div><button type="button" class="xbtn" data-close>×</button></div><div id="formFields" class="fields"></div><button class="primary wide" type="submit">Guardar</button></form></dialog>
-<dialog id="detailDialog" class="dialog"><div class="dialoghead"><div><p class="eyebrow">DETALLE</p><h2 id="detailTitle">Detalle</h2></div><button class="xbtn" data-close>×</button></div><div id="detailBody"></div></dialog>
-<dialog id="settingsDialog" class="dialog"><div class="dialoghead"><div><p class="eyebrow">Ω&MEGA SOLAR</p><h2>Configuración</h2></div><button class="xbtn" data-close>×</button></div><p class="muted">Aplicación local y offline. La sincronización en nube requiere configurar Firebase y permisos.</p><p class="muted" id="connStatus"></p><button class="dangerbtn wide" id="clearLocal">Borrar todos los datos locales</button></dialog>
+
+<dialog id="editDialog" class="dialog">
+  <form id="editForm">
+    <div class="dialoghead">
+      <div>
+        <p class="eyebrow" id="formEyebrow">REGISTRO</p>
+        <h2 id="formTitle">Nuevo registro</h2>
+      </div>
+      <button type="button" class="xbtn" data-close>×</button>
+    </div>
+    <div id="formFields" class="fields"></div>
+    <button class="primary wide" type="submit">Guardar</button>
+  </form>
+</dialog>
+
+<dialog id="detailDialog" class="dialog">
+  <div class="dialoghead">
+    <div><p class="eyebrow">DETALLE</p><h2 id="detailTitle">Detalle</h2></div>
+    <button class="xbtn" data-close>×</button>
+  </div>
+  <div id="detailBody"></div>
+</dialog>
+
+<dialog id="settingsDialog" class="dialog">
+  <div class="dialoghead">
+    <div><p class="eyebrow">Ω&M ENERGY</p><h2>Configuración</h2></div>
+    <button class="xbtn" data-close>×</button>
+  </div>
+  <p class="muted">Aplicación local y offline.</p>
+  <p class="muted" id="connStatus"></p>
+  <button class="dangerbtn wide" id="clearLocal">Borrar todos los datos locales</button>
+</dialog>
+
 <div id="toast" class="toast" role="status"></div>
-<script type="module" src="js/app.js"></script>
-</body></html>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
